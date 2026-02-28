@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wagh Eye Hospital Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: linear-gradient(180deg, #0d5cab 0%, #0a447d 100%);
+            color: white;
+            position: fixed;
+            padding: 30px 20px;
+            box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h2 {
+            margin-bottom: 40px;
+            font-size: 22px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 15px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #d1e3f8;
+            text-decoration: none;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .sidebar a:hover, .sidebar a.active-link {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            padding-left: 20px;
+        }
+
+        /* Main area */
+        .main {
+            margin-left: 250px;
+            padding: 40px;
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2.page-title {
+            color: #0d5cab;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .card h3 {
+            color: #0a447d;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 8px;
+        }
+
+        .card p {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        /* Form */
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        input, select {
+            padding: 12px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #0d5cab;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #0d5cab;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background 0.3s;
+            margin-top: 10px;
+            width: fit-content;
+        }
+
+        button:hover {
+            background: #0a447d;
+        }
+
+        /* Table */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 15px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f8fafd;
+            color: #0d5cab;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f8fafd;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>Wagh Eye Hospital</h2>
+    <a class="nav-link active-link" onclick="showSection('dashboard', this)">Dashboard</a>
+    <a class="nav-link" onclick="showSection('appointments', this)">Appointments</a>
+    <a class="nav-link" onclick="showSection('doctor', this)">Doctor Profile</a>
+</div>
+
+<<div class="main">
+
+    <div id="dashboard" class="section active">
+        <h2 class="page-title">Hospital Overview</h2>
+        
+        <div class="card">
+            <h3>Contact & Location</h3>
+            <p><strong>Address:</strong> 2nd Floor, Dr. Shrikant Kale Hospital, Behind Icon Hospital, New Bhagwat Plot, Akola.</p>
+            <p><strong>Phone:</strong> 7499295027</p>
+            <p><strong>Email:</strong> wagheyehospital@gmail.com</p>
+        </div>
+
+        <div class="grid-container">
+            <div class="card">
+                <h3>Available Services</h3>
+                <ul>
+                    <li>Cataract Operation (Phaco Laser Center)</li>
+                    <li>Glaucoma Checkup & Treatment</li>
+                    <li>Contact Lens Clinic</li>
+                    <li>Diabetic Retinopathy Screening</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Benefits of Cataract Surgery Here</h3>
+                <ul>
+                    <li>No Injections</li>
+                    <li>No Stitches</li>
+                    <li>No Bandages</li>
+                    <li>2.2 mm Micro-incision</li>
+                    <li>Foldable Lens Implantation</li>
+                    <li>Quick Recovery & Immediate Discharge</li>
+                </ul>
+            </div>
+
+            <div class="card" style="grid-column: span 2;">
+                <h3>Advanced Equipment & Facilities</h3>
+                <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
+                    <div><span class="badge">Microscope</span> Leica M220</div>
+                    <div><span class="badge">Phaco Machine</span> Oertli CR3 (Switzerland)</div>
+                    <div><span class="badge">A-Scan</span> AxialIS A-Scan (French)</div>
+                    <div><span class="badge">ARK Machine</span> TOPCON KR-800 (Japan)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="appointments" class="section">
+        <h2 class="page-title">Book Appointment</h2>
+
+        <div class="card">
+            <form action="/appointment" method="POST">
+                <div class="form-group">
+                    <input name="name" placeholder="Patient Name" required>
+                </div>
+                <div class="form-group">
+                    <input name="email" type="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input name="mobile" placeholder="Mobile Number" required>
+                </div>
+                <div class="form-group">
+                    <input type="date" name="date" required>
+                </div>
+                <div class="form-group full-width">
+                    <select name="doctor">
+                        <option>Dr. Vishal Keshavrao Wagh</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <button type="submit">Confirm Appointment</button>
+                </div>
+            </form>
+        </div>
+
+        <h3 style="color: #0d5cab; margin-top: 30px; margin-bottom: 10px;">Recent Appointments</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody id="data"></tbody>
+        </table>
+    </div>
+
+    <div id="doctor" class="section">
+        <h2 class="page-title">Doctor Profile</h2>
+
+        <div class="card">
+            <p><b>Name:</b> Dr. Vishal Keshavrao Wagh</p>
+            <p>MBBS</p>
+            <p>MS Ophthalmology</p>
+            <p>Fellowship in Medical Retina</p>
+            <p><b>Phone:</b> 8767618971</p>
+            <p><b>Email:</b> sc2024fe00144@dmiher.edu.in</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// Sidebar navigation
+function showSection(id, element) {
+    document.querySelectorAll(".section").forEach(sec => {
+        sec.classList.remove("active");
+    });
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+        link.classList.remove("active-link");
+    });
+
+    document.getElementById(id).classList.add("active");
+    element.classList.add("active-link");
+}
+
+// Load appointments from MongoDB
+fetch("/appointments")
+.then(res => res.json())
+.then(data => {
+    let rows = "";
+    data.forEach(a => {
+        rows += `
+        <tr>
+            <td>${a.name}</td>
+            <td>${a.email}</td>
+            <td>${a.mobile}</td>
+            <td>${a.date}</td>
+        </tr>`;
+    });
+    document.getElementById("data").innerHTML = rows;
+});
+</script>
+
+</body>
+</html>
